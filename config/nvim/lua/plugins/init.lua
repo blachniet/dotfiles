@@ -1,4 +1,13 @@
 return {
+  -- Colors
+  { 'rebelot/kanagawa.nvim',
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme('kanagawa')
+    end,
+  },
+
   -- tpope essentials
   'tpope/vim-abolish',
   'tpope/vim-fugitive',
