@@ -7,6 +7,7 @@ return {
           'bash',
           'go',
           'hcl',
+          'html',
           'lua',
           'markdown',
           'markdown_inline',
