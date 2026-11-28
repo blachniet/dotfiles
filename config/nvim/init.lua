@@ -96,4 +96,7 @@ require("lazy").setup({
   checker = {
     enabled = false -- disable auto-update
   },
+  rocks = {
+    enabled = false, -- re-enable if a plugin requires luarocks
+  },
 })
