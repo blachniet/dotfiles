@@ -51,12 +51,6 @@ return {
     },
   },
 
-  -- Focus/zen mode
-  { 'folke/zen-mode.nvim',
-    dependencies = { 'folke/twilight.nvim' },
-    opts = {},
-  },
-
   -- Alignment
   { 'junegunn/vim-easy-align',
     keys = {
