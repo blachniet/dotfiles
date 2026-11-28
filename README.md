@@ -31,27 +31,20 @@ If you're looking for dotfiles for another OS, check out the other [branches](ht
     RCRC=$HOME/.dotfiles/rcrc rcup -v
     ```
 
-1.  Install [mise](https://mise.jdx.dev) to `~/.local/bin`, then install the command-line tools declared in `config/mise/config.toml`.
+1.  Install [mise](https://mise.jdx.dev) to `~/.local/bin`, then bootstrap.
 
     ```bash
     curl -fsSL https://mise.run | sh
-    ~/.local/bin/mise install
+    ~/.local/bin/mise bootstrap
     ```
 
     Open a new shell afterwards; `config/fish/conf.d/50-integrations.fish` activates mise.
-
-1.  Set up VS Code.
-
-    ```bash
-    code --install-extension vscodevim.vim --force
-    defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
-    ```
 
 ## Updating
 
 ```bash
 brew bundle --file=$HOME/.dotfiles/Brewfile  # Homebrew packages
-mise install                                 # tools newly added to config/mise/config.toml
+mise bootstrap                               # newly added tools, VS Code extensions, and macOS defaults
 mise upgrade                                 # newer versions of "latest" tools
 ```
 
