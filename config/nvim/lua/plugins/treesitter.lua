@@ -2,8 +2,8 @@ return {
   { 'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate',
-    config = function()
-      require('nvim-treesitter').install({
+    opts = {
+      parsers = {
         'bash',
         'go',
         'hcl',
@@ -16,7 +16,10 @@ return {
         'terraform',
         'toml',
         'yaml',
-      })
+      },
+    },
+    config = function(_, opts)
+      require('nvim-treesitter').install(opts.parsers)
 
       vim.api.nvim_create_autocmd('FileType', {
         callback = function(args)
