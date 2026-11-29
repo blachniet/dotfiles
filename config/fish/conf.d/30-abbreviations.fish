@@ -16,7 +16,7 @@ if status is-interactive
     abbr -a glog git log --oneline --graph --decorate
     abbr -a gst git stash
     abbr -a gstp git stash pop
-    abbr -a gclean git branch --merged | grep -v "\*" | xargs -n 1 git branch -d
+    abbr -a gclean 'git branch --merged | grep -v "\*" | xargs -n 1 git branch -d'
 
     # Terraform abbreviations
     abbr -a tf terraform
