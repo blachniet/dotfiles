@@ -1,0 +1,6 @@
+[bootstrap.hooks]
+# Without --force, code skips installed extensions, so this is safe to rerun.
+post-packages = "code --install-extension vscodevim.vim"
+
+[bootstrap.settings.macos.defaults]
+"com.microsoft.VSCode" = { ApplePressAndHoldEnabled = false }

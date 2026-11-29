@@ -1,0 +1,4 @@
+EXCLUDES="README*.md vscode/* config/mise/*"
+DOTFILES_DIRS="$HOME/.dotfiles-local $HOME/.dotfiles"
+
+TAGS="$(uname -s | tr "[:upper:]" "[:lower:]")"

@@ -1,0 +1,17 @@
+brew "bash"
+brew "fish"
+brew "git"
+brew "gnupg"
+brew "imagemagick"
+brew "openssl@3"
+brew "qrencode"
+brew "rcm"
+brew "ykman"
+
+tap "dashlane/tap"
+brew "dashlane/tap/dashlane-cli"
+
+cask "claude-code"
+cask "font-fira-code-nerd-font"
+cask "google-chrome"
+cask "visual-studio-code"
