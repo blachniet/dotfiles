@@ -1,1 +1,5 @@
 auto_env = true
+
+{% if env.WSL_DISTRO_NAME is defined %}
+env = ["wsl"]
+{% endif %}
