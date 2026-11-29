@@ -24,7 +24,7 @@ These are blachniet's dotfiles.
 1.  Install the Homebrew packages: the shell, rcm, system libraries, and apps.
 
     ```bash
-    brew bundle --file=$HOME/.dotfiles/Brewfile
+    brew bundle --file=$HOME/.dotfiles/tag-darwin/Brewfile
     ```
 
 1.  Install mise to `~/.local/bin`, then bootstrap from the checkout.
@@ -56,9 +56,9 @@ These are blachniet's dotfiles.
 ## Updating
 
 ```bash
-brew bundle --file=$HOME/.dotfiles/Brewfile  # macOS: Homebrew packages
-mise bootstrap                               # link dotfiles, install new packages and tools, apply settings
-mise upgrade                                 # newer versions of "latest" tools
+brew bundle --global  # macOS: Homebrew packages
+mise bootstrap        # link dotfiles, install new packages and tools, apply settings
+mise upgrade          # newer versions of "latest" tools
 ```
 
 ## Resources
