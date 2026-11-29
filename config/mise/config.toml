@@ -27,3 +27,6 @@ zoxide = "latest"
 
 [settings]
 auto_update = true
+
+[bootstrap.hooks]
+post-packages = "RCRC=$HOME/.dotfiles/rcrc rcup -v"
