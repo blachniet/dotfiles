@@ -67,13 +67,18 @@ for _, name in ipairs(names) do
     elseif git(plugin.dir, 'status', '--porcelain', '--untracked-files=no') ~= '' then
       table.insert(missing, name .. ': checkout has uncommitted changes')
     end
-    local refs = head and git(plugin.dir, 'for-each-ref', '--points-at', locked.commit, '--format=%(refname:short) %(objecttype)', 'refs/tags')
+    local refs = head and git(plugin.dir, 'for-each-ref', '--points-at', locked.commit, '--format=%(refname:lstrip=2) %(objecttype) %(objectname)', 'refs/tags')
     if head and not refs then
       table.insert(missing, name .. ': could not list tags in ' .. plugin.dir)
     elseif refs then
       for line in refs:gmatch('[^\n]+') do
-        local tag, kind = line:match('^(%S+) (%S+)$')
-        table.insert(repo.tags, { name = tag, annotated = kind == 'tag' })
+        local tag, kind, object = line:match('^(%S+) (%S+) (%S+)$')
+        if not tag then
+          table.insert(missing, name .. ': could not parse tag line: ' .. line)
+        else
+          local annotated = kind == 'tag'
+          table.insert(repo.tags, { name = tag, annotated = annotated, tag_object = annotated and object or nil })
+        end
       end
     end
     if name == 'lazy.nvim' then
