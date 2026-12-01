@@ -1,6 +1,5 @@
 [bootstrap.packages]
 "apt:wl-clipboard" = "latest"
-"apt:wslu"         = "latest"
 "apt:xclip"        = "latest"
 "apt:xdg-utils"    = "latest"
 
