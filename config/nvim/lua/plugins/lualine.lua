@@ -33,17 +33,10 @@ return {
         end,
       }
 
-      -- Avante's sidebar is made of several small unnamed scratch windows.
-      -- Disable winbar on these to reduce clutter.
-      local avante_filetypes = { 'Avante', 'AvanteInput', 'AvanteSelectedCode', 'AvanteSelectedFiles', 'AvanteTodos' }
-
       require('lualine').setup({
         options = {
           section_separators   = '',
           component_separators = '',
-          disabled_filetypes = {
-            winbar = avante_filetypes,
-          },
         },
         sections = {
           lualine_a = { 'mode' },
@@ -69,7 +62,6 @@ return {
           'fugitive',
           'oil',
           'quickfix',
-          'avante',
         },
       })
     end,
