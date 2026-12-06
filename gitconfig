@@ -32,8 +32,6 @@
 	renames        = true
 [difftool]
 	prompt = false
-[difftool "vscode"]
-	cmd = code --wait --diff $LOCAL $REMOTE
 [merge]
 	ff            = only
 	conflictstyle = zdiff3
