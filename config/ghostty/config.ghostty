@@ -2,5 +2,8 @@ font-size = 14
 
 macos-titlebar-style = tabs
 
-keybind = shift+enter=text:\x1b\r                    # Toggle split zoom
-keybind = global:cmd+backquote=toggle_quick_terminal # Quake-style
+# Toggle split zoom
+keybind = shift+enter=text:\x1b\r
+
+# Quake-style
+keybind = global:ctrl+backquote=toggle_quick_terminal
