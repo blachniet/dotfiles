@@ -8,6 +8,6 @@
 "apt:keychain"        = "latest"
 "apt:pass"            = "latest"
 "apt:imagemagick"     = "latest"
-"apt:libicu"          = "latest"
+"apt:libicu-dev"      = "latest"
 "apt:qrencode"        = "latest"
 "apt:rcm"             = "latest"
