@@ -57,8 +57,14 @@ jobs:
           path: .dotfiles
       - run: ln -s "$GITHUB_WORKSPACE/.dotfiles" ~/.dotfiles
       - run: curl -fsSL https://mise.run | sh
+      # --from reuses the existing checkout without updating it, so this
+      # bootstraps the commit under test rather than the default branch.
       - name: mise bootstrap
-        run: ~/.local/bin/mise bootstrap --yes --from-dir ~/.dotfiles --config-dir config/mise
+        run: >-
+          ~/.local/bin/mise bootstrap --yes
+          --from "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          --from-dir ~/.dotfiles
+          --config-dir config/mise
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: ~/.local/bin/mise ls --missing
