@@ -2,22 +2,63 @@ name: CI
 
 on:
   push:
-    branches: [ "master", "linux", "macos", "windows" ]
+    branches: [master]
   pull_request:
-    branches: [ "master", "linux", "macos", "windows" ]
-  schedule:
-  - cron: '24 3 3 * *'
   workflow_dispatch:
 
 jobs:
-  scan:
+  lint:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            shellcheck = "latest"
+            taplo = "latest"
+      - run: sudo apt-get install -y fish
+      - name: fish syntax
+        run: git ls-files '*.fish' | xargs -n1 fish --no-execute
+      - name: shellcheck
+        run: git ls-files '*.sh' | xargs shellcheck
+      # miserc.toml is a Tera template, not plain TOML.
+      - name: TOML syntax
+        run: git ls-files '*.toml' ':!config/mise/miserc.toml' | xargs taplo check
 
-    - name: Anchore Grype scan
-      uses: anchore/scan-action@v3
-      with:
-        path: "."
+  nvim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            neovim = "latest"
+            tree-sitter = "0.26"
+      - run: mkdir -p ~/.config && ln -s "$GITHUB_WORKSPACE/config/nvim" ~/.config/nvim
+      - name: Restore plugins from lazy-lock.json
+        run: nvim --headless "+Lazy! restore" +qa
+      # Neovim exits 0 on startup errors, so fail on any stderr output instead.
+      - name: Start without errors
+        run: |
+          out=$(nvim --headless +qa 2>&1)
+          if [ -n "$out" ]; then
+            echo "$out"
+            exit 1
+          fi
 
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      # rcrc expects the checkout at ~/.dotfiles.
+      - uses: actions/checkout@v7
+        with:
+          path: .dotfiles
+      - run: ln -s "$GITHUB_WORKSPACE/.dotfiles" ~/.dotfiles
+      - run: curl -fsSL https://mise.run | sh
+      - name: mise bootstrap
+        run: ~/.local/bin/mise bootstrap --yes --from-dir ~/.dotfiles --config-dir config/mise
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: ~/.local/bin/mise ls --missing
