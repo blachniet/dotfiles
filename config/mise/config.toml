@@ -2,6 +2,7 @@
 atuin = "latest"
 bat = "latest"
 delta = "latest"
+difftastic = "latest"
 fd = "latest"
 fzf = "latest"
 gh = "latest"

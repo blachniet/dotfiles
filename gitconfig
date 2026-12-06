@@ -4,18 +4,20 @@
 [interactive]
 	diffFilter = delta --color-only
 [alias]
-	s = status --short
-	co = checkout
-	b = branch
-	bc = branch --show-current
-	lo = log --decorate --graph --date=relative --format='%C(auto)%h%d | %Cblue%ad%Creset | %Cblue%aN <%aE>%Creset%n%s%n%n%b%n'
-	loa = log --decorate --graph --date=relative --all --format='%C(auto)%h%d | %Cblue%ad%Creset | %Cblue%aN <%aE>%Creset%n%s%n%n%b%n'
-	lof = log --decorate --graph --format=fuller
+	s    = status --short
+	co   = checkout
+	b    = branch
+	bc   = branch --show-current
+	lo   = log --decorate --graph --date=relative --format='%C(auto)%h%d | %Cblue%ad%Creset | %Cblue%aN <%aE>%Creset%n%s%n%n%b%n'
+	loa  = log --decorate --graph --date=relative --all --format='%C(auto)%h%d | %Cblue%ad%Creset | %Cblue%aN <%aE>%Creset%n%s%n%n%b%n'
+	lof  = log --decorate --graph --format=fuller
 	lofa = log --decorate --graph --format=fuller --all
-	diffy = difftool --dir-diff -y
-	da = diffall
-	rbi = rebase --interactive --autosquash
-	rbc = rebase --continue
+	rbi  = rebase --interactive --autosquash
+	rbc  = rebase --continue
+	# Difftastic variants: `git dlog -p` is `git log -p` with difftastic.
+	dl   = -c diff.external=difft log --ext-diff
+	ds   = -c diff.external=difft show --ext-diff
+	dft  = -c diff.external=difft diff
 [push]
 	default         = simple
 	autoSetupRemote = true # No more need to --set-upstream (-u) manually.
