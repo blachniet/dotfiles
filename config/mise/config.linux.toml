@@ -6,6 +6,8 @@
 "apt:git"             = "latest"
 "apt:gnupg"           = "latest"
 "apt:keychain"        = "latest"
+"apt:pass"            = "latest"
 "apt:imagemagick"     = "latest"
+"apt:libicu"          = "latest"
 "apt:qrencode"        = "latest"
 "apt:rcm"             = "latest"
