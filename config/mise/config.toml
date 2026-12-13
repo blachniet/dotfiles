@@ -28,6 +28,7 @@ terraform                     = "latest"
 terraform-ls                  = "latest"
 tmux                          = "3.8"
 tree-sitter                   = "0.26"
+trivy                         = "latest"
 vault                         = "latest"
 zoxide                        = "latest"
 
