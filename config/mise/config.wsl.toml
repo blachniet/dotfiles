@@ -2,6 +2,3 @@
 "apt:wl-clipboard" = "latest"
 "apt:xclip"        = "latest"
 "apt:xdg-utils"    = "latest"
-
-[env]
-BROWSER = "wslview"
