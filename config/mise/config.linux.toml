@@ -1,3 +1,6 @@
+[bootstrap.user]
+login_shell = "/usr/bin/fish"
+
 [bootstrap.packages]
 "apt:build-essential" = "latest"
 "apt:ca-certificates" = "latest"
