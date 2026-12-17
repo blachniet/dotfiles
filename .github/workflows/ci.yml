@@ -59,9 +59,11 @@ jobs:
       - run: curl -fsSL https://mise.run | sh
       # --from reuses the existing checkout without updating it, so this
       # bootstraps the commit under test rather than the default branch.
+      # Skip user: chsh needs the runner's password, which it doesn't have.
       - name: mise bootstrap
         run: >-
           ~/.local/bin/mise bootstrap --yes
+          --skip user
           --from "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           --from-dir ~/.dotfiles
           --config-dir config/mise
