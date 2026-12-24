@@ -29,7 +29,7 @@ vim.opt.autowrite  = true
 -- Display
 vim.opt.number      = true
 vim.opt.cursorline  = true
-vim.opt.colorcolumn = { 80, '+0' }
+vim.opt.colorcolumn = "80,+0"
 vim.opt.scrolloff   = 3
 vim.opt.linebreak   = true
 
