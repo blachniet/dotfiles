@@ -7,7 +7,6 @@ set -gx LESS '-R -F -X'
 set -gx GPG_TTY (tty) # Ensure GPG can prompt for passphrases
 
 set -gx LANG en_US.UTF-8
-set -gx LC_ALL en_US.UTF-8
 
 set -gx XDG_CONFIG_HOME ~/.config
 set -gx XDG_DATA_HOME ~/.local/share
