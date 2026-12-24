@@ -1,0 +1,11 @@
+# Linux OpenSSH rejects this macOS-only option without IgnoreUnknown.
+IgnoreUnknown UseKeychain
+
+# Site-specific hosts, kept out of this public repo. Included first because
+# ssh uses the first value it finds for each option.
+Include config.d/*
+
+Host *
+  UseKeychain yes
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_ed25519
